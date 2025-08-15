@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | SHOP - Fashion</title>
+    <meta name="description" content="Browse our collection of premium fashion items. Discover sustainable and stylish clothing, accessories, and more.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a1a1a',
+                        secondary: '#2d2d2d',
+                        accent: '#c4a484',
+                        text: '#ffffff',
+                        'text-secondary': '#a0a0a0'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-primary text-text font-sans">
+    <!-- Header -->
+    <header class="fixed w-full bg-primary/95 backdrop-blur-sm z-50 border-b border-secondary">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="/" class="text-2xl font-serif font-bold text-accent">SHOP</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="text-text hover:text-accent transition-colors">Home</a>
+                    <a href="/services/" class="text-text hover:text-accent transition-colors">Services</a>
+                    <a href="/about/" class="text-text hover:text-accent transition-colors">About</a>
+                    <a href="/products/" class="text-accent ">Products</a>
+                    <a href="/contact/" class="text-text hover:text-accent transition-colors">Contact</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-text hover:text-accent transition-colors">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <a href="/cart/" class="text-text hover:text-accent transition-colors relative">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="absolute -top-2 -right-2 bg-accent text-primary text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden text-text hover:text-accent transition-colors">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="hidden md:hidden absolute left-0 right-0 top-full bg-primary border-b border-secondary">
+                <div class="container mx-auto px-4 py-4">
+                    <ul class="space-y-4">
+                        <li><a href="/" class="block text-text hover:text-accent transition-colors py-2">Home</a></li>
+                        <li><a href="/services/" class="block text-text hover:text-accent transition-colors py-2">Services</a></li>
+                        <li><a href="/about/" class="block text-text hover:text-accent transition-colors py-2">About</a></li>
+                        <li><a href="/products/" class="text-accent ">Products</a></li>
+                        <li><a href="/contact/" class="block text-text hover:text-accent transition-colors py-2">Contact</a></li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4 pt-4 border-t border-secondary">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-pinterest"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Title -->
+    <section class="pt-32 pb-16 bg-secondary">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-serif font-bold mb-4">Our Products</h1>
+            <p class="text-text-secondary max-w-2xl mx-auto">Discover our curated collection of premium fashion items</p>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <!-- Filters -->
+            <div class="mb-12 flex flex-wrap gap-4">
+                <button class="px-6 py-2 bg-accent text-primary rounded-full font-semibold hover:bg-accent/90 transition-colors">All</button>
+                <button class="px-6 py-2 bg-secondary text-text rounded-full font-semibold hover:bg-accent hover:text-primary transition-colors">Casual</button>
+                <button class="px-6 py-2 bg-secondary text-text rounded-full font-semibold hover:bg-accent hover:text-primary transition-colors">Formal</button>
+                <button class="px-6 py-2 bg-secondary text-text rounded-full font-semibold hover:bg-accent hover:text-primary transition-colors">Accessories</button>
+                <button class="px-6 py-2 bg-secondary text-text rounded-full font-semibold hover:bg-accent hover:text-primary transition-colors">Sustainable</button>
+            </div>
+
+            <!-- Products -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="bg-secondary rounded-lg overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img src="/img/Classic White Shirt.webp" alt="Classic White Shirt" class="w-full h-96 object-cover transform group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-accent text-primary px-3 py-1 rounded-full text-sm font-semibold">New</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2">Classic White Shirt</h3>
+                        <p class="text-text-secondary mb-4">A timeless piece that goes with everything</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-accent">€89.99</span>
+                            <button onclick="addToCart('Classic White Shirt', 89.99)" class="bg-accent text-primary px-6 py-2 rounded-full font-semibold hover:bg-accent/90 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-secondary rounded-lg overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img src="/img/Sustainable Denim Jacket.webp" alt="Sustainable Denim Jacket" class="w-full h-96 object-cover transform group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">Sustainable</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2">Sustainable Denim Jacket</h3>
+                        <p class="text-text-secondary mb-4">Eco-friendly denim with a modern fit</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-accent">€129.99</span>
+                            <button onclick="addToCart('Sustainable Denim Jacket', 129.99)" class="bg-accent text-primary px-6 py-2 rounded-full font-semibold hover:bg-accent/90 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="bg-secondary rounded-lg overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img src="/img/Leather Crossbody Bag.webp" alt="Leather Crossbody Bag" class="w-full h-96 object-cover transform group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">Limited</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2">Leather Crossbody Bag</h3>
+                        <p class="text-text-secondary mb-4">Handcrafted Italian leather bag</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-accent">€199.99</span>
+                            <button onclick="addToCart('Leather Crossbody Bag', 199.99)" class="bg-accent text-primary px-6 py-2 rounded-full font-semibold hover:bg-accent/90 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="bg-secondary rounded-lg overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img src="/img/Silk Evening Dress.webp" alt="Silk Evening Dress" class="w-full h-96 object-cover transform group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2">Silk Evening Dress</h3>
+                        <p class="text-text-secondary mb-4">Elegant and comfortable for any occasion</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-accent">€249.99</span>
+                            <button onclick="addToCart('Silk Evening Dress', 249.99)" class="bg-accent text-primary px-6 py-2 rounded-full font-semibold hover:bg-accent/90 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="bg-secondary rounded-lg overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img src="/img/Wool Blend Sweater.webp" alt="Wool Blend Sweater" class="w-full h-96 object-cover transform group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-semibold">Best Seller</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2">Wool Blend Sweater</h3>
+                        <p class="text-text-secondary mb-4">Cozy and stylish for winter</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-accent">€159.99</span>
+                            <button onclick="addToCart('Wool Blend Sweater', 159.99)" class="bg-accent text-primary px-6 py-2 rounded-full font-semibold hover:bg-accent/90 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="bg-secondary rounded-lg overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img src="/img/Gold Necklace.webp" alt="Gold Necklace" class="w-full h-96 object-cover transform group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2">Gold Necklace</h3>
+                        <p class="text-text-secondary mb-4">18k gold chain with pendant</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-accent">€299.99</span>
+                            <button onclick="addToCart('Gold Necklace', 299.99)" class="bg-accent text-primary px-6 py-2 rounded-full font-semibold hover:bg-accent/90 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="bg-secondary rounded-lg overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img src="/img/Classic Denim Jacket.webp" alt="Classic Denim Jacket" class="w-full h-96 object-cover transform group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-accent text-primary px-3 py-1 rounded-full text-sm font-semibold">Popular</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2">Classic Denim Jacket</h3>
+                        <p class="text-text-secondary mb-4">Timeless denim jacket with premium stitching and brass hardware.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-accent">€89.99</span>
+                            <button onclick="addToCart('Classic Denim Jacket', 89.99)" class="bg-accent text-primary px-6 py-2 rounded-full font-semibold hover:bg-accent/90 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="bg-secondary rounded-lg overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img src="/img/Silk Evening Gown.webp" alt="Silk Evening Gown" class="w-full h-96 object-cover transform group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-accent text-primary px-3 py-1 rounded-full text-sm font-semibold">Exclusive</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2">Silk Evening Gown</h3>
+                        <p class="text-text-secondary mb-4">Elegant silk gown with delicate beading and flowing silhouette.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-accent">€299.99</span>
+                            <button onclick="addToCart('Silk Evening Gown', 299.99)" class="bg-accent text-primary px-6 py-2 rounded-full font-semibold hover:bg-accent/90 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 9 -->
+                <div class="bg-secondary rounded-lg overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img src="/img/Leather Crossbody Bag.webp" alt="Leather Crossbody Bag" class="w-full h-96 object-cover transform group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-accent text-primary px-3 py-1 rounded-full text-sm font-semibold">Best Seller</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2">Leather Crossbody Bag</h3>
+                        <p class="text-text-secondary mb-4">Handcrafted leather bag with adjustable strap and multiple compartments.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-accent">€159.99</span>
+                            <button onclick="addToCart('Leather Crossbody Bag', 159.99)" class="bg-accent text-primary px-6 py-2 rounded-full font-semibold hover:bg-accent/90 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 10 -->
+                <div class="bg-secondary rounded-lg overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img src="/img/Sustainable Cotton Sweater.webp" alt="Sustainable Cotton Sweater" class="w-full h-96 object-cover transform group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">Sustainable</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2">Sustainable Cotton Sweater</h3>
+                        <p class="text-text-secondary mb-4">Eco-friendly sweater made from organic cotton with modern design.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-accent">€79.99</span>
+                            <button onclick="addToCart('Sustainable Cotton Sweater', 79.99)" class="bg-accent text-primary px-6 py-2 rounded-full font-semibold hover:bg-accent/90 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 11 -->
+                <div class="bg-secondary rounded-lg overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img src="/img/Designer Sunglasses.webp" alt="Designer Sunglasses" class="w-full h-96 object-cover transform group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-accent text-primary px-3 py-1 rounded-full text-sm font-semibold">Luxury</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2">Designer Sunglasses</h3>
+                        <p class="text-text-secondary mb-4">Luxury sunglasses with UV protection and premium materials.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-accent">€199.99</span>
+                            <button onclick="addToCart('Designer Sunglasses', 199.99)" class="bg-accent text-primary px-6 py-2 rounded-full font-semibold hover:bg-accent/90 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 12 -->
+                <div class="bg-secondary rounded-lg overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img src="/img/Limited Edition Sneakers.webp" alt="Limited Edition Sneakers" class="w-full h-96 object-cover transform group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">Limited</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-2">Limited Edition Sneakers</h3>
+                        <p class="text-text-secondary mb-4">Exclusive sneakers with unique design and premium comfort.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-accent">€249.99</span>
+                            <button onclick="addToCart('Limited Edition Sneakers', 249.99)" class="bg-accent text-primary px-6 py-2 rounded-full font-semibold hover:bg-accent/90 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- Footer -->
+     <footer class="bg-secondary py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-serif font-bold text-accent mb-4">SHOP</h3>
+                    <p class="text-text-secondary">Your destination for modern fashion.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="/" class="text-text-secondary hover:text-accent transition-colors">Home</a></li>
+                        <li><a href="/services/"
+                                class="text-text-secondary hover:text-accent transition-colors">Services</a></li>
+                        <li><a href="/about/" class="text-text-secondary hover:text-accent transition-colors">About</a>
+                        </li>
+                        <li><a href="/products/"
+                                class="text-text-secondary hover:text-accent transition-colors">Products</a></li>
+                        <li><a href="/contact/" class="text-accent">Contact</a></li>
+                        <li><a href="/privacy/" class="text-text-secondary hover:text-accent transition-colors">Privacy
+                                Policy</a></li>
+                        <li><a href="/terms/" class="text-text-secondary hover:text-accent transition-colors">Terms of
+                                Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-text-secondary">
+                        <li>221B Baker Street</li>
+                        <li>London, NW1 6XE, United Kingdom</li>
+                        <li>+44 20 7946 0958</li>
+                        <li>contact@wearistry.net</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                            class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+                            class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
+                            class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer"
+                            class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-pinterest"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-primary mt-8 pt-8 text-center text-text-secondary">
+                <p>&copy; 2025 SHOP - Fashion. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Cookie Consent -->
+    <div id="cookie-consent" class="fixed bottom-0 left-0 right-0 bg-secondary border-t border-primary p-4 hidden">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+            <p class="text-text-secondary mb-4 md:mb-0">We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies.</p>
+            <button onclick="acceptCookies()" class="bg-accent text-primary px-6 py-2 rounded-full font-semibold hover:bg-accent/90 transition-colors">Accept</button>
+        </div>
+    </div>
+
+    <script>
+        // Cookie Consent
+        function acceptCookies() {
+            document.getElementById('cookie-consent').classList.add('hidden');
+            localStorage.setItem('cookiesAccepted', 'true');
+        }
+
+        // Show cookie consent if not accepted
+        if (!localStorage.getItem('cookiesAccepted')) {
+            document.getElementById('cookie-consent').classList.remove('hidden');
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!mobileMenu.contains(event.target) && !mobileMenuButton.contains(event.target)) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+
+        // Close menu when clicking a link
+        const menuLinks = mobileMenu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Shopping Cart
+        let cartCount = 0;
+        let cartTotal = 0;
+
+        function addToCart(productName, price) {
+            // Get the product image from the clicked button's parent container
+            const productCard = event.target.closest('.bg-secondary');
+            const productImage = productCard.querySelector('img').src;
+            
+            // Create cart item
+            const cartItem = {
+                name: productName,
+                price: price,
+                image: productImage,
+                quantity: 1
+            };
+
+            // Get existing cart or initialize empty array
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            // Check if product already exists in cart
+            const existingItemIndex = cart.findIndex(item => item.name === productName);
+            
+            if (existingItemIndex !== -1) {
+                // Update quantity if product exists
+                cart[existingItemIndex].quantity += 1;
+            } else {
+                // Add new item if product doesn't exist
+                cart.push(cartItem);
+            }
+            
+            // Save updated cart to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            // Update cart count
+            cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.querySelector('.fa-shopping-cart').nextElementSibling.textContent = cartCount;
+            
+            // Show notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-accent text-primary px-6 py-3 rounded-lg shadow-lg transform translate-y-0 opacity-100 transition-all duration-300';
+            notification.textContent = `${productName} added to cart - €${price.toFixed(2)}`;
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateY(-100%)';
+                notification.style.opacity = '0';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Filter Buttons
+        const filterButtons = document.querySelectorAll('.mb-12 button');
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('bg-accent', 'text-primary');
+                    btn.classList.add('bg-secondary', 'text-text');
+                });
+                button.classList.remove('bg-secondary', 'text-text');
+                button.classList.add('bg-accent', 'text-primary');
+            });
+        });
+    </script>
+</body>
+</html> 

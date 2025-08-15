@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | SHOP - Fashion</title>
+    <meta name="description"
+        content="Get in touch with SHOP - Fashion. Contact us for any questions about our products, services, or sustainable fashion initiatives.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a1a1a',
+                        secondary: '#2d2d2d',
+                        accent: '#c4a484',
+                        text: '#ffffff',
+                        'text-secondary': '#a0a0a0'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="bg-primary text-text font-sans">
+    <!-- Header -->
+    <header class="fixed w-full bg-primary/95 backdrop-blur-sm z-50 border-b border-secondary">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="/" class="text-2xl font-serif font-bold text-accent">SHOP</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="text-text hover:text-accent transition-colors">Home</a>
+                    <a href="/services/" class="text-text hover:text-accent transition-colors">Services</a>
+                    <a href="/about/" class="text-text hover:text-accent transition-colors">About</a>
+                    <a href="/products/" class="text-text hover:text-accent transition-colors">Products</a>
+                    <a href="/contact/" class="text-accent ">Contact</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-text hover:text-accent transition-colors">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <a href="/cart/" class="text-text hover:text-accent transition-colors relative">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span
+                            class="absolute -top-2 -right-2 bg-accent text-primary text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden text-text hover:text-accent transition-colors">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu"
+                class="hidden md:hidden absolute left-0 right-0 top-full bg-primary border-b border-secondary">
+                <div class="container mx-auto px-4 py-4">
+                    <ul class="space-y-4">
+                        <li><a href="/" class="block text-text hover:text-accent transition-colors py-2">Home</a></li>
+                        <li><a href="/services/"
+                                class="block text-text hover:text-accent transition-colors py-2">Services</a></li>
+                        <li><a href="/about/" class="block text-text hover:text-accent transition-colors py-2">About</a>
+                        </li>
+                        <li><a href="/products/"
+                                class="block text-text hover:text-accent transition-colors py-2">Products</a></li>
+                        <li><a href="/contact/" class="text-accent py-2">Contact</a></li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4 pt-4 border-t border-secondary">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                            class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+                            class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
+                            class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer"
+                            class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-pinterest"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Title -->
+    <section class="pt-32 pb-16 bg-secondary">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-serif font-bold mb-4">Contact Us</h1>
+            <p class="text-text-secondary max-w-2xl mx-auto">Have questions about our products or services? We're here
+                to help!</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div>
+                    <h2 class="text-3xl font-serif font-bold mb-8">Send us a Message</h2>
+                    <form id="contactForm" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium mb-2">Name</label>
+                            <input type="text" id="name" name="name" required
+                                class="w-full px-4 py-3 bg-secondary border border-primary rounded-lg focus:outline-none focus:border-accent">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" id="email" name="email" required
+                                class="w-full px-4 py-3 bg-secondary border border-primary rounded-lg focus:outline-none focus:border-accent">
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium mb-2">Subject</label>
+                            <input type="text" id="subject" name="subject" required
+                                class="w-full px-4 py-3 bg-secondary border border-primary rounded-lg focus:outline-none focus:border-accent">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required
+                                class="w-full px-4 py-3 bg-secondary border border-primary rounded-lg focus:outline-none focus:border-accent"></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-accent text-primary px-8 py-3 rounded-full font-semibold hover:bg-accent/90 transition-colors">Send
+                            Message</button>
+                    </form>
+                </div>
+
+                <!-- Contact Info & Map -->
+                <div>
+                    <div class="bg-secondary p-8 rounded-lg mb-8">
+                        <h2 class="text-3xl font-serif font-bold mb-6">Get in Touch</h2>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-accent mt-1 mr-4"></i>
+                                <div>
+                                    <h3 class="font-semibold mb-1">Address</h3>
+                                    <p class="text-text-secondary">221B Baker Street<br>London, NW1 6XE, United Kingdom
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-phone text-accent mt-1 mr-4"></i>
+                                <div>
+                                    <h3 class="font-semibold mb-1">Phone</h3>
+                                    <p class="text-text-secondary">+44 20 7946 0958</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-envelope text-accent mt-1 mr-4"></i>
+                                <div>
+                                    <h3 class="font-semibold mb-1">Email</h3>
+                                    <p class="text-text-secondary">contact@wearistry.net</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-clock text-accent mt-1 mr-4"></i>
+                                <div>
+                                    <h3 class="font-semibold mb-1">Business Hours</h3>
+                                    <p class="text-text-secondary">Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 10:00
+                                        AM - 4:00 PM<br>Sunday: Closed</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="rounded-lg overflow-hidden">
+                        <iframe
+                            src="https://www.google.com/maps?q=221B+Baker+Street,+London,+NW1+6XE,+United+Kingdom&output=embed"
+                            width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-serif font-bold text-accent mb-4">SHOP</h3>
+                    <p class="text-text-secondary">Your destination for modern fashion.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="/" class="text-text-secondary hover:text-accent transition-colors">Home</a></li>
+                        <li><a href="/services/"
+                                class="text-text-secondary hover:text-accent transition-colors">Services</a></li>
+                        <li><a href="/about/" class="text-text-secondary hover:text-accent transition-colors">About</a>
+                        </li>
+                        <li><a href="/products/"
+                                class="text-text-secondary hover:text-accent transition-colors">Products</a></li>
+                        <li><a href="/contact/" class="text-accent">Contact</a></li>
+                        <li><a href="/privacy/" class="text-text-secondary hover:text-accent transition-colors">Privacy
+                                Policy</a></li>
+                        <li><a href="/terms/" class="text-text-secondary hover:text-accent transition-colors">Terms of
+                                Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-text-secondary">
+                        <li>221B Baker Street</li>
+                        <li>London, NW1 6XE, United Kingdom</li>
+                        <li>+44 20 7946 0958</li>
+                        <li>contact@wearistry.net</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                            class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+                            class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
+                            class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer"
+                            class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-pinterest"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-primary mt-8 pt-8 text-center text-text-secondary">
+                <p>&copy; 2025 SHOP - Fashion. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Consent -->
+    <div id="cookie-consent" class="fixed bottom-0 left-0 right-0 bg-secondary border-t border-primary p-4 hidden">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+            <p class="text-text-secondary mb-4 md:mb-0">We use cookies to enhance your experience. By continuing to
+                visit this site you agree to our use of cookies.</p>
+            <button onclick="acceptCookies()"
+                class="bg-accent text-primary px-6 py-2 rounded-full font-semibold hover:bg-accent/90 transition-colors">Accept</button>
+        </div>
+    </div>
+
+    <script>
+        // Cookie Consent
+        function acceptCookies() {
+            document.getElementById('cookie-consent').classList.add('hidden');
+            localStorage.setItem('cookiesAccepted', 'true');
+        }
+
+        // Show cookie consent if not accepted
+        if (!localStorage.getItem('cookiesAccepted')) {
+            document.getElementById('cookie-consent').classList.remove('hidden');
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!mobileMenu.contains(event.target) && !mobileMenuButton.contains(event.target)) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+
+        // Close menu when clicking a link
+        const menuLinks = mobileMenu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Contact Form Validation
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Basic form validation
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            if (!name || !email || !subject || !message) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address');
+                return;
+            }
+
+            // Show success message
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+
+</html>

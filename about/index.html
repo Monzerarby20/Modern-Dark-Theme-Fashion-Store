@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | SHOP - Fashion</title>
+    <meta name="description" content="Learn about SHOP - Fashion's story, mission, and values. Discover how we're revolutionizing the fashion industry with sustainable practices.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a1a1a',
+                        secondary: '#2d2d2d',
+                        accent: '#c4a484',
+                        text: '#ffffff',
+                        'text-secondary': '#a0a0a0'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-primary text-text font-sans">
+    <!-- Header -->
+    <header class="fixed w-full bg-primary/95 backdrop-blur-sm z-50 border-b border-secondary">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="/" class="text-2xl font-serif font-bold text-accent">SHOP</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="text-text hover:text-accent transition-colors">Home</a>
+                    <a href="/services/" class="text-text hover:text-accent transition-colors">Services</a>
+                    <a href="/about/" class="text-accent">About</a>
+                    <a href="/products/" class="text-text hover:text-accent transition-colors">Products</a>
+                    <a href="/contact/" class="text-text hover:text-accent transition-colors">Contact</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-text hover:text-accent transition-colors">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <a href="/cart/" class="text-text hover:text-accent transition-colors relative">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="absolute -top-2 -right-2 bg-accent text-primary text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden text-text hover:text-accent transition-colors">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="hidden md:hidden absolute left-0 right-0 top-full bg-primary border-b border-secondary">
+                <div class="container mx-auto px-4 py-4">
+                    <ul class="space-y-4">
+                        <li><a href="/" class="block text-text hover:text-accent transition-colors py-2">Home</a></li>
+                        <li><a href="/services/" class="block text-text hover:text-accent transition-colors py-2">Services</a></li>
+                        <li><a href="/about/" class="text-accent py-2">About</a></li>
+                        <li><a href="/products/" class="block text-text hover:text-accent transition-colors py-2">Products</a></li>
+                        <li><a href="/contact/" class="block text-text hover:text-accent transition-colors py-2">Contact</a></li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4 pt-4 border-t border-secondary">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-pinterest"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Title -->
+    <section class="pt-32 pb-16 bg-secondary">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-serif font-bold mb-4">Our Story</h1>
+            <p class="text-text-secondary max-w-2xl mx-auto">Discover how we're revolutionizing the fashion industry with sustainable practices and innovative design.</p>
+        </div>
+    </section>
+
+    <!-- Brand Story -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold mb-6">Our Journey</h2>
+                    <p class="text-text-secondary mb-6">Founded in 2025, SHOP emerged from a vision to transform the fashion industry. We believe that style and sustainability can coexist, and we're committed to proving that every day.</p>
+                    <p class="text-text-secondary mb-6">Our journey began with a simple idea: create beautiful, high-quality fashion pieces that don't compromise on ethics or the environment. Today, we're proud to be at the forefront of sustainable fashion.</p>
+                    <p class="text-text-secondary">From our carefully sourced materials to our ethical manufacturing processes, every aspect of our business is designed with sustainability in mind.</p>
+                </div>
+                <div class="relative">
+                    <img src="/img/homepaner.webp" alt="Our Journey" class="rounded-lg shadow-xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Values -->
+    <section class="py-20 bg-secondary">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-serif font-bold text-center mb-12">Our Mission & Values</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <i class="fas fa-leaf text-4xl text-accent mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Sustainability</h3>
+                    <p class="text-text-secondary">We're committed to reducing our environmental impact through sustainable practices and materials.</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-heart text-4xl text-accent mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Quality</h3>
+                    <p class="text-text-secondary">Every piece is crafted with attention to detail and premium materials for lasting wear.</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-users text-4xl text-accent mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Community</h3>
+                    <p class="text-text-secondary">We believe in building a community of conscious consumers who care about fashion's impact.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Showcase -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-serif font-bold text-center mb-12">Meet Our Team</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <img src="/img/mem3.webp" alt="Team Member" class="w-48 h-48 rounded-full mx-auto mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Sarah Johnson</h3>
+                    <p class="text-accent mb-2">Founder & Creative Director</p>
+                    <p class="text-text-secondary">With over 15 years of experience in sustainable fashion.</p>
+                </div>
+                <div class="text-center">
+                    <img src="/img/mem2.webp" alt="Team Member" class="w-48 h-48 rounded-full mx-auto mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Michael Chen</h3>
+                    <p class="text-accent mb-2">Head of Design</p>
+                    <p class="text-text-secondary">Leading our creative vision and design innovation.</p>
+                </div>
+                <div class="text-center">
+                    <img src="/img/mem1.webp" alt="Team Member" class="w-48 h-48 rounded-full mx-auto mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Emma Davis</h3>
+                    <p class="text-accent mb-2">Sustainability Director</p>
+                    <p class="text-text-secondary">Ensuring our commitment to environmental responsibility.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-serif font-bold text-accent mb-4">SHOP</h3>
+                    <p class="text-text-secondary">Your destination for modern fashion.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="/" class="text-text-secondary hover:text-accent transition-colors">Home</a></li>
+                        <li><a href="/services/"
+                                class="text-text-secondary hover:text-accent transition-colors">Services</a></li>
+                        <li><a href="/about/" class="text-text-secondary hover:text-accent transition-colors">About</a>
+                        </li>
+                        <li><a href="/products/"
+                                class="text-text-secondary hover:text-accent transition-colors">Products</a></li>
+                        <li><a href="/contact/" class="text-accent">Contact</a></li>
+                        <li><a href="/privacy/" class="text-text-secondary hover:text-accent transition-colors">Privacy
+                                Policy</a></li>
+                        <li><a href="/terms/" class="text-text-secondary hover:text-accent transition-colors">Terms of
+                                Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-text-secondary">
+                        <li>221B Baker Street</li>
+                        <li>London, NW1 6XE, United Kingdom</li>
+                        <li>+44 20 7946 0958</li>
+                        <li>contact@wearistry.net</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                            class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+                            class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
+                            class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer"
+                            class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-pinterest"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-primary mt-8 pt-8 text-center text-text-secondary">
+                <p>&copy; 2025 SHOP - Fashion. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Cookie Consent -->
+    <div id="cookie-consent" class="fixed bottom-0 left-0 right-0 bg-secondary border-t border-primary p-4 hidden">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+            <p class="text-text-secondary mb-4 md:mb-0">We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies.</p>
+            <button onclick="acceptCookies()" class="bg-accent text-primary px-6 py-2 rounded-full font-semibold hover:bg-accent/90 transition-colors">Accept</button>
+        </div>
+    </div>
+
+    <script>
+        // Cookie Consent
+        function acceptCookies() {
+            document.getElementById('cookie-consent').classList.add('hidden');
+            localStorage.setItem('cookiesAccepted', 'true');
+        }
+
+        // Show cookie consent if not accepted
+        if (!localStorage.getItem('cookiesAccepted')) {
+            document.getElementById('cookie-consent').classList.remove('hidden');
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!mobileMenu.contains(event.target) && !mobileMenuButton.contains(event.target)) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+
+        // Close menu when clicking a link
+        const menuLinks = mobileMenu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | SHOP - Fashion</title>
+    <meta name="description" content="View and manage your shopping cart items. Adjust quantities and proceed to checkout.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a1a1a',
+                        secondary: '#2d2d2d',
+                        accent: '#c4a484',
+                        text: '#ffffff',
+                        'text-secondary': '#a0a0a0'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-primary text-text font-sans">
+    <!-- Header -->
+    <header class="fixed w-full bg-primary/95 backdrop-blur-sm z-50 border-b border-secondary">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="/" class="text-2xl font-serif font-bold text-accent">SHOP</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="text-text hover:text-accent transition-colors">Home</a>
+                    <a href="/services/" class="text-text hover:text-accent transition-colors">Services</a>
+                    <a href="/about/" class="text-text hover:text-accent transition-colors">About</a>
+                    <a href="/products/" class="text-text hover:text-accent transition-colors">Products</a>
+                    <a href="/contact/" class="text-text hover:text-accent transition-colors">Contact</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-text hover:text-accent transition-colors">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <a href="/cart/" class="text-text hover:text-accent transition-colors relative">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="absolute -top-2 -right-2 bg-accent text-primary text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden text-text hover:text-accent transition-colors">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="hidden md:hidden absolute left-0 right-0 top-full bg-primary border-b border-secondary">
+                <div class="container mx-auto px-4 py-4">
+                    <ul class="space-y-4">
+                        <li><a href="/" class="block text-text hover:text-accent transition-colors py-2">Home</a></li>
+                        <li><a href="/services/" class="block text-text hover:text-accent transition-colors py-2">Services</a></li>
+                        <li><a href="/about/" class="block text-text hover:text-accent transition-colors py-2">About</a></li>
+                        <li><a href="/products/" class="block text-text hover:text-accent transition-colors py-2">Products</a></li>
+                        <li><a href="/contact/" class="block text-text hover:text-accent transition-colors py-2">Contact</a></li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4 pt-4 border-t border-secondary">
+                        <a href="https://instagram.com/shopfashion" target="_blank" rel="noopener noreferrer" class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://facebook.com/shopfashion" target="_blank" rel="noopener noreferrer" class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://twitter.com/shopfashion" target="_blank" rel="noopener noreferrer" class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://pinterest.com/shopfashion" target="_blank" rel="noopener noreferrer" class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-pinterest"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Title -->
+    <section class="pt-32 pb-16 bg-secondary">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-serif font-bold mb-4">Shopping Cart</h1>
+            <p class="text-text-secondary max-w-2xl mx-auto">Review and manage your selected items</p>
+        </div>
+    </section>
+
+    <!-- Cart Content -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Cart Items -->
+                <div class="lg:col-span-2">
+                    <div id="cart-items" class="space-y-4">
+                        <!-- Cart items will be dynamically added here -->
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="lg:col-span-1">
+                    <div class="bg-secondary p-6 rounded-lg">
+                        <h2 class="text-2xl font-serif font-bold mb-6">Order Summary</h2>
+                        <div class="space-y-4">
+                            <div class="flex justify-between">
+                                <span class="text-text-secondary">Subtotal</span>
+                                <span id="subtotal" class="font-semibold">€0.00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-text-secondary">Shipping</span>
+                                <span class="font-semibold">€5.00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-text-secondary">Tax (20%)</span>
+                                <span id="tax" class="font-semibold">€0.00</span>
+                            </div>
+                            <div class="border-t border-primary pt-4">
+                                <div class="flex justify-between">
+                                    <span class="font-semibold">Total</span>
+                                    <span id="total" class="text-xl font-bold text-accent">€0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="proceedToCheckout()" class="w-full bg-accent text-primary py-3 rounded-full font-semibold hover:bg-accent/90 transition-colors mt-6">
+                            Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+      <!-- Footer -->
+      <footer class="bg-secondary py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-serif font-bold text-accent mb-4">SHOP</h3>
+                    <p class="text-text-secondary">Your destination for modern fashion.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="/" class="text-text-secondary hover:text-accent transition-colors">Home</a></li>
+                        <li><a href="/services/"
+                                class="text-text-secondary hover:text-accent transition-colors">Services</a></li>
+                        <li><a href="/about/" class="text-text-secondary hover:text-accent transition-colors">About</a>
+                        </li>
+                        <li><a href="/products/"
+                                class="text-text-secondary hover:text-accent transition-colors">Products</a></li>
+                        <li><a href="/contact/" class="text-accent">Contact</a></li>
+                        <li><a href="/privacy/" class="text-text-secondary hover:text-accent transition-colors">Privacy
+                                Policy</a></li>
+                        <li><a href="/terms/" class="text-text-secondary hover:text-accent transition-colors">Terms of
+                                Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-text-secondary">
+                        <li>221B Baker Street</li>
+                        <li>London, NW1 6XE, United Kingdom</li>
+                        <li>+44 20 7946 0958</li>
+                        <li>contact@wearistry.net</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                            class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+                            class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
+                            class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer"
+                            class="text-text-secondary hover:text-accent transition-colors">
+                            <i class="fab fa-pinterest"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-primary mt-8 pt-8 text-center text-text-secondary">
+                <p>&copy; 2025 SHOP - Fashion. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Cookie Consent -->
+    <div id="cookie-consent" class="fixed bottom-0 left-0 right-0 bg-secondary border-t border-primary p-4 hidden">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+            <p class="text-text-secondary mb-4 md:mb-0">We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies.</p>
+            <button onclick="acceptCookies()" class="bg-accent text-primary px-6 py-2 rounded-full font-semibold hover:bg-accent/90 transition-colors">Accept</button>
+        </div>
+    </div>
+
+    <script>
+        // Cookie Consent
+        function acceptCookies() {
+            document.getElementById('cookie-consent').classList.add('hidden');
+            localStorage.setItem('cookiesAccepted', 'true');
+        }
+
+        // Show cookie consent if not accepted
+        if (!localStorage.getItem('cookiesAccepted')) {
+            document.getElementById('cookie-consent').classList.remove('hidden');
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!mobileMenu.contains(event.target) && !mobileMenuButton.contains(event.target)) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+
+        // Close menu when clicking a link
+        const menuLinks = mobileMenu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Cart Management
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const shippingCost = 5.00;
+        const taxRate = 0.20;
+
+        function updateCartDisplay() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            cartItemsContainer.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fas fa-shopping-cart text-4xl text-text-secondary mb-4"></i>
+                        <p class="text-text-secondary">Your cart is empty</p>
+                        <a href="/products/" class="inline-block bg-accent text-primary px-6 py-2 rounded-full font-semibold hover:bg-accent/90 transition-colors mt-4">Continue Shopping</a>
+                    </div>
+                `;
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'bg-secondary p-6 rounded-lg flex items-center gap-4';
+                itemElement.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="w-24 h-24 object-cover rounded">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-serif font-bold">${item.name}</h3>
+                        <p class="text-text-secondary">€${item.price.toFixed(2)}</p>
+                        <div class="flex items-center gap-4 mt-2">
+                            <button onclick="updateQuantity(${index}, ${item.quantity - 1})" class="text-text-secondary hover:text-accent transition-colors">-</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="updateQuantity(${index}, ${item.quantity + 1})" class="text-text-secondary hover:text-accent transition-colors">+</button>
+                            <button onclick="removeItem(${index})" class="text-red-500 hover:text-red-400 transition-colors ml-auto">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(itemElement);
+            });
+
+            updateOrderSummary();
+        }
+
+        function updateQuantity(index, newQuantity) {
+            if (newQuantity < 1) {
+                removeItem(index);
+            } else {
+                cart[index].quantity = newQuantity;
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartDisplay();
+            }
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartDisplay();
+        }
+
+        function updateOrderSummary() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = subtotal * taxRate;
+            const total = subtotal + shippingCost + tax;
+
+            document.getElementById('subtotal').textContent = `€${subtotal.toFixed(2)}`;
+            document.getElementById('tax').textContent = `€${tax.toFixed(2)}`;
+            document.getElementById('total').textContent = `€${total.toFixed(2)}`;
+
+            // Update cart count in header
+            const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.querySelector('.fa-shopping-cart').nextElementSibling.textContent = cartCount;
+        }
+
+        function proceedToCheckout() {
+          
+        }
+
+        // Initialize cart display
+        updateCartDisplay();
+    </script>
+</body>
+</html> 
